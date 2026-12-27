@@ -1,5 +1,5 @@
 # Tests, builds, publishes and signs one module. Only on the Windows profile that keeps the signing key.
-# Example: pwsh -File tools/publish-module.ps1 -Id icons -Version 1.0.0
+# Example: pwsh -File tools/publish-module.ps1 -Id disk -Version 1.0.0
 param(
  [Parameter(Mandatory)][ValidatePattern('^[a-z]([a-z0-9-]{0,30}[a-z0-9])?$')][string]$Id,
  [Parameter(Mandatory)][ValidatePattern('^(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})$')][string]$Version
@@ -44,7 +44,7 @@ try {
  Copy-Item -LiteralPath $bin -Destination $asset -Force
  $hash=(Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant()
  $tag="$Id-v$Version"
- gh release create $tag $asset --target (git rev-parse HEAD) --title "$($texts.name[0]) module v$Version" --notes "$($texts.about[0]). Install it from the Settings of taskmon." --latest=false
+ gh release create $tag $asset --target (git rev-parse HEAD) --title "$($texts.name[0]) module v$Version" --notes "$($texts.about[0]). For taskmon 0.8.0 or later: install it from its Settings." --latest=false
  if($LASTEXITCODE){throw 'Release failed; the card has not changed'}
  $check=Join-Path $PWD "target\verify-$tag"
  New-Item -ItemType Directory -Path $check -Force | Out-Null

@@ -1,7 +1,12 @@
 {
   "disk": { "name": ["Disk", "Disco"], "about": ["What the disks read and write", "Lo que leen y escriben los discos"] },
   "network": { "name": ["Network", "Red"], "about": ["Data received and sent", "Datos recibidos y enviados"] },
-  "icons": { "name": ["Icons", "Iconos"], "about": ["Icons for the panel. Turning it off also removes its font", "Iconos para el panel. Al desactivarlo se quita su fuente"] },
   "numbers": { "name": ["Large numbers", "Números grandes"], "about": ["The percentage of each graph in large figures. Needs taskmon 0.9.0 or later", "El porcentaje de cada gráfico en grande. Necesita taskmon 0.9.0 o posterior"] },
-  "npu": { "name": ["NPU", "NPU"], "about": ["Use and memory of the neural processor", "Uso y memoria del procesador neuronal"] }
+  "npu": { "name": ["NPU", "NPU"], "about": ["Use and memory of the neural processor", "Uso y memoria del procesador neuronal"] },
+  "battery": { "name": ["Battery monitor", "Monitor de batería"], "about": ["Charge, power, health and the last day, with its own view", "Carga, consumo, salud y el último día, con su propia vista"] },
+  "processes": { "name": ["Extra column", "Columna extra"], "about": ["One more column in the list: read and written, GPU memory, NPU, connections, threads or handles", "Una columna más en la lista: leído y escrito, memoria de GPU, NPU, conexiones, hilos o identificadores"] },
+  "themes": { "name": ["Themes", "Temas"], "about": ["Four more color themes, in Colors: Forest, Dusk, Frost and Paper", "Cuatro temas de color más, en Colores: Bosque, Ocaso, Escarcha y Papel"] },
+  "space": { "name": ["Disk space", "Espacio en disco"], "about": ["What is free on each drive", "Lo que queda libre en cada unidad"] },
+  "memory": { "name": ["Memory", "Memoria"], "about": ["Committed, cached and compressed memory", "Memoria reservada, en caché y comprimida"] },
+  "latency": { "name": ["Latency", "Latencia"], "about": ["Sends a ping per second to your router, or to the server you choose", "Envía un ping por segundo a tu router, o al servidor que elijas"] }
 }

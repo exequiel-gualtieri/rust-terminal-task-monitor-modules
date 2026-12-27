@@ -97,9 +97,10 @@ impl Drop for Query {
 
 fn run(call: &Call) -> io::Result<()> {
     let mut out = io::stdout().lock();
-    writeln!(out, "TASKMON/2 disk")?;
+    writeln!(out, "TASKMON/2 disk\nsymbol \u{e904}")?;
     out.flush()?;
     let (mut reads, mut writes) = (Scale::new(1 << 20), Scale::new(1 << 20));
+    let unit = call.units().unwrap_or(rate);
     let mut query = Query::new();
     let mut retry = 0u8;
     loop {
@@ -110,8 +111,8 @@ fn run(call: &Call) -> io::Result<()> {
         }
         let sample = query.as_mut().and_then(Query::collect);
         if sample.is_none() && query.as_ref().is_some_and(|q| !q.primed) { query = None; retry = 4; }
-        writeln!(out, "{}", data(0, call.tr("Read", "Lectura"), sample.map(|s| s.0), &mut reads, rate))?;
-        writeln!(out, "{}", data(1, call.tr("Write", "Escritura"), sample.map(|s| s.1), &mut writes, rate))?;
+        writeln!(out, "{}", data(0, call.tr("Read", "Lectura"), sample.map(|s| s.0), &mut reads, unit))?;
+        writeln!(out, "{}", data(1, call.tr("Write", "Escritura"), sample.map(|s| s.1), &mut writes, unit))?;
         out.flush()?;
     }
 }

@@ -151,9 +151,10 @@ fn throughput(old: &Snapshot, new: &Snapshot) -> Option<(u64,u64)> {
 
 fn run(call: &Call) -> io::Result<()> {
     let mut out = io::stdout().lock();
-    writeln!(out, "TASKMON/2 network")?;
-    writeln!(out, "option unit {}|bytes=MiB/s|bits=Mbit/s", call.tr("Unit", "Unidad"))?;
-    let unit: fn(u64) -> String = if call.chosen("unit", "bits") { bit_rate } else { rate };
+    writeln!(out, "TASKMON/2 network\nsymbol \u{e905}")?;
+    // Since 0.9.0 it is a setting of the program. Before, it was one of this module.
+    if call.units().is_none() { writeln!(out, "option unit {}|bytes=MiB/s|bits=Mbit/s", call.tr("Unit", "Unidad"))?; }
+    let unit = call.units().unwrap_or(if call.chosen("unit", "bits") { bit_rate } else { rate });
     out.flush()?;
     let (mut down, mut up) = (Scale::new(1 << 17), Scale::new(1 << 17));
     let mut previous = platform::snapshot();

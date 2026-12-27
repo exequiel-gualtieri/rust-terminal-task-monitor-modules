@@ -8,16 +8,16 @@ Modules for [Rust Terminal Task Monitor](https://github.com/exequiel-gualtieri/r
 | `network` | Data received and sent, in MiB/s or Mbit/s |
 | `npu` | Use and memory of the neural processor, in its own graph. Without an NPU it only says so |
 | `numbers` | The percentage of each graph in large figures, over its corner. Needs taskmon 0.9.0 or later |
-| `icons` | Icons for the panel and well-known programs, with Microsoft's Cascadia Mono NF font |
+| `battery` | Charge, time left and power of a laptop. From taskmon 0.9.0, a view with the last 24 hours, its health by month, the average power and how long it really lasts, and its cycles, energy mode and serial number |
+| `space` | What is free on each drive |
+| `memory` | Committed and cached memory, and the compressed one on the RAM graph |
+| `processes` | One more column in the list: read and written, GPU memory, NPU, connections, threads or handles |
+| `latency` | A ping per second to the router, or to 1.1.1.1, 8.8.8.8 or 9.9.9.9 if you choose it, and lost answers |
+| `themes` | Four more color themes: Forest, Dusk, Frost and Paper |
 
-They work on 64-bit Windows 10 and 11, without administrator rights, telemetry or network access. Disk, network and NPU only read counters.
+They work on 64-bit Windows 10 and 11, without administrator rights or telemetry. Only Latency uses the network, for its pings. The other ones that measure something only read what Windows already counts.
 
-A font belongs to the terminal, so Icons works in two ways:
-
-- **Classic console.** It loads the font while it is on, only for the window of the panel, and installs nothing.
-- **Windows Terminal.** It only accepts installed fonts, so Icons installs it for your user, with a "Task Monitor" profile in the folder Windows Terminal has for that. Windows Terminal uses the profile by itself when it opens taskmon, and your other tabs keep their font. taskmon opens again in a new window the first time.
-
-Turning it off or removing it takes away the font and the profile.
+The icons are now part of taskmon, from version 0.9.0. The `icons` module stays in the catalog for the versions before.
 
 ## Writing one
 A module is a program that prints lines of text, and taskmon does not need to know it. See [how to write a module](https://github.com/exequiel-gualtieri/rust-terminal-task-monitor/blob/main/docs/modules.md).
@@ -25,7 +25,7 @@ A module is a program that prints lines of text, and taskmon does not need to kn
 ## Versions and signatures
 Each module has its own version. `catalog/v2/` has one signed card per module, and taskmon 0.8.0 or later lists whatever is there. `catalog/*.txt` are the cards of the first versions, for taskmon 0.5 to 0.7: they must not change.
 
-To publish, add the texts to `modules.json` and run `pwsh -File tools/publish-module.ps1 -Id icons -Version 1.0.0` on the Windows profile that keeps the signing key. It tests, builds, publishes the file, checks it and signs its card. The key cannot be exported: losing it means a new version of taskmon with another one.
+To publish, add the texts to `modules.json` and run `pwsh -File tools/publish-module.ps1 -Id disk -Version 1.0.0` on the Windows profile that keeps the signing key. It tests, builds, publishes the file, checks it and signs its card. The key cannot be exported: losing it means a new version of taskmon with another one.
 
 ## License
-Copyright © 2026 Exequiel Gualtieri. [AGPL-3.0-only](LICENSE), with the additional terms in [NOTICE](NOTICE). The font in `fonts/` belongs to Microsoft and keeps its own [SIL Open Font License](fonts/LICENSE-Cascadia.txt).
+Copyright © 2026 Exequiel Gualtieri. [AGPL-3.0-only](LICENSE), with the additional terms in [NOTICE](NOTICE).
