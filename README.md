@@ -9,3 +9,6 @@ First line: `TASKMON/1 disk` or `TASKMON/1 network`. Subsequent lines: `disk REA
 
 ## Versioning
 Module versions are independent of Task Monitor releases. Protocol 1 must remain backward compatible; incompatible changes require a new protocol number. The official catalog identifies assets and integrity hashes; the monitor must verify compatibility and signatures before execution. No automatic downloads on startup.
+
+## Publishing a compatible module update
+On the original signing Windows user profile, run `pwsh -File tools/publish-module.ps1 -Kind disk -Version 1.0.1` (or network). The script tests and builds the selected collector, publishes its release, downloads the exact asset to verify it, and signs the catalog with the non-exportable user key. Never commit the private key. The public key is embedded in the host; loss of that Windows signing key requires a new trusted host release. A protocol-breaking module must not replace this protocol-1 catalog. The user can uninstall/re-download to obtain a newer signed version; nothing updates automatically.
