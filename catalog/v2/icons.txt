@@ -1,2 +1,2 @@
-TASKMON-CATALOG/2 icons 1.0.0 6371c030a01fe023fd4b4f22c8f8796e7085e18ecd26e029a610853c1ff2af25 Icons|Iconos|Icons in this window. Installs nothing|Iconos en esta ventana. No instala nada
-d58b7f563d7dd2e54c59f8060335fa9f84043216a37fe58d3fe6877475d51a1088ab66c570f95943673ef54244f05144edd521105a381c3387f1b9cfceade977
+TASKMON-CATALOG/2 icons 1.1.0 4234cf2b992da8c115f76e52280603fcb91bd54b52847f08396ec19ad25d726c Icons|Iconos|Icons for the panel. Turning it off also removes its font|Iconos para el panel. Al desactivarlo se quita su fuente
+b60733ee3131263aa08c663a3aceb79fb0ade8ab882c3de567fc1b50128963bd3907aaa3e0322ae53e2e5c96cc22b3e0cd5f9d701ebe147effb86e5e0bbacfa2
