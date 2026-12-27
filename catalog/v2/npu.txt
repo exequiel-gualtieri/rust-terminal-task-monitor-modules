@@ -1,0 +1,2 @@
+TASKMON-CATALOG/2 npu 1.0.0 592b37636600308b2e2302c3fe64444bea2df30bc37b38d2378f991bf7523c9b NPU|NPU|Use and memory of the neural processor|Uso y memoria del procesador neuronal
+bb135db3391682eac3dff054b3a7c93062dda4bdcd811668790ff512486702fd1d5df8f550c65983549ef813954d3586186f9ac2963562b95c23a4c1fb9f445f
