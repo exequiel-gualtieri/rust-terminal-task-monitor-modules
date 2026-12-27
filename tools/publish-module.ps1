@@ -44,7 +44,7 @@ try {
  Copy-Item -LiteralPath $bin -Destination $asset -Force
  $hash=(Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant()
  $tag="$Id-v$Version"
- gh release create $tag $asset --target (git rev-parse HEAD) --title "$($texts.name[0]) module v$Version" --notes "$($texts.about[0]). For taskmon 0.8.0 or later: install it from its Settings." --latest=false
+ gh release create $tag $asset --target (git rev-parse HEAD) --title "$($texts.name[0]) module v$Version" --notes "$($texts.about[0]). Install it from the Settings of taskmon." --latest=false
  if($LASTEXITCODE){throw 'Release failed; the card has not changed'}
  $check=Join-Path $PWD "target\verify-$tag"
  New-Item -ItemType Directory -Path $check -Force | Out-Null

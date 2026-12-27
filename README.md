@@ -6,9 +6,11 @@ Modules for [Rust Terminal Task Monitor](https://github.com/exequiel-gualtieri/r
 |---|---|
 | `disk` | What the disks read and write |
 | `network` | Data received and sent, in MiB/s or Mbit/s |
+| `npu` | Use and memory of the neural processor, in its own graph. Without an NPU it only says so |
+| `numbers` | The percentage of each graph in large figures, over its corner. Needs taskmon 0.9.0 or later |
 | `icons` | Icons for the panel and well-known programs, with Microsoft's Cascadia Mono NF font |
 
-They work on 64-bit Windows 10 and 11, without administrator rights, telemetry or network access. Disk and network only read counters.
+They work on 64-bit Windows 10 and 11, without administrator rights, telemetry or network access. Disk, network and NPU only read counters.
 
 A font belongs to the terminal, so Icons works in two ways:
 

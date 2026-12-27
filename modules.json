@@ -1,5 +1,7 @@
 {
   "disk": { "name": ["Disk", "Disco"], "about": ["What the disks read and write", "Lo que leen y escriben los discos"] },
   "network": { "name": ["Network", "Red"], "about": ["Data received and sent", "Datos recibidos y enviados"] },
-  "icons": { "name": ["Icons", "Iconos"], "about": ["Icons for the panel. Turning it off also removes its font", "Iconos para el panel. Al desactivarlo se quita su fuente"] }
+  "icons": { "name": ["Icons", "Iconos"], "about": ["Icons for the panel. Turning it off also removes its font", "Iconos para el panel. Al desactivarlo se quita su fuente"] },
+  "numbers": { "name": ["Large numbers", "Números grandes"], "about": ["The percentage of each graph in large figures. Needs taskmon 0.9.0 or later", "El porcentaje de cada gráfico en grande. Necesita taskmon 0.9.0 o posterior"] },
+  "npu": { "name": ["NPU", "NPU"], "about": ["Use and memory of the neural processor", "Uso y memoria del procesador neuronal"] }
 }
