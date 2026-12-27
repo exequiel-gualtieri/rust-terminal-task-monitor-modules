@@ -5,12 +5,17 @@ Modules for [Rust Terminal Task Monitor](https://github.com/exequiel-gualtieri/r
 | Module | What it adds |
 |---|---|
 | `disk` | What the disks read and write |
-| `network` | Data received and sent |
-| `icons` | Icons for the panel and well-known programs, with Microsoft's Cascadia Mono NF font. It installs nothing |
+| `network` | Data received and sent, in MiB/s or Mbit/s |
+| `icons` | Icons for the panel and well-known programs, with Microsoft's Cascadia Mono NF font |
 
 They work on 64-bit Windows 10 and 11, without administrator rights, telemetry or network access. Disk and network only read counters.
 
-Icons loads its font only while it is on, and only the window of the panel uses it. When you turn it off or close the panel, the window gets its font back and nothing is left. Meanwhile, other programs may see the font in their lists. Windows Terminal only accepts installed fonts, so there the module offers to open the panel in a classic console window.
+A font belongs to the terminal, so Icons works in two ways:
+
+- **Classic console.** It loads the font while it is on, only for the window of the panel, and installs nothing.
+- **Windows Terminal.** It only accepts installed fonts, so Icons installs it for your user, with a "Task Monitor" profile in the folder Windows Terminal has for that. Windows Terminal uses the profile by itself when it opens taskmon, and your other tabs keep their font. taskmon opens again in a new window the first time.
+
+Turning it off or removing it takes away the font and the profile.
 
 ## Writing one
 A module is a program that prints lines of text, and taskmon does not need to know it. See [how to write a module](https://github.com/exequiel-gualtieri/rust-terminal-task-monitor/blob/main/docs/modules.md).

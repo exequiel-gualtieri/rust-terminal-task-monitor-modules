@@ -1,5 +1,5 @@
 #![cfg(windows)]
-use rust_terminal_task_monitor_modules::{data, end_with_the_panel, Call, Scale};
+use rust_terminal_task_monitor_modules::{data, end_with_the_panel, rate, Call, Scale};
 use std::ffi::c_void;
 use std::io::{self, Write};
 use std::ptr::{null, null_mut};
@@ -110,8 +110,8 @@ fn run(call: &Call) -> io::Result<()> {
         }
         let sample = query.as_mut().and_then(Query::collect);
         if sample.is_none() && query.as_ref().is_some_and(|q| !q.primed) { query = None; retry = 4; }
-        writeln!(out, "{}", data(0, call.tr("Read", "Lectura"), sample.map(|s| s.0), &mut reads))?;
-        writeln!(out, "{}", data(1, call.tr("Write", "Escritura"), sample.map(|s| s.1), &mut writes))?;
+        writeln!(out, "{}", data(0, call.tr("Read", "Lectura"), sample.map(|s| s.0), &mut reads, rate))?;
+        writeln!(out, "{}", data(1, call.tr("Write", "Escritura"), sample.map(|s| s.1), &mut writes, rate))?;
         out.flush()?;
     }
 }

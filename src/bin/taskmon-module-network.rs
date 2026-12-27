@@ -2,7 +2,7 @@
 // Windows SDK 10.0.19041.0 shared/netioapi.h: MIB_IF_ROW2 and MIB_IF_TABLE2.
 // Counts up hardware interfaces; if none exist (e.g. VM), up non-filter,
 // non-loopback, non-tunnel interfaces are used as fallback.
-use rust_terminal_task_monitor_modules::{data, end_with_the_panel, Call, Scale};
+use rust_terminal_task_monitor_modules::{bit_rate, data, end_with_the_panel, rate, Call, Scale};
 use std::collections::BTreeMap;
 use std::io::{self, Write};
 use std::time::{Duration, Instant};
@@ -152,6 +152,8 @@ fn throughput(old: &Snapshot, new: &Snapshot) -> Option<(u64,u64)> {
 fn run(call: &Call) -> io::Result<()> {
     let mut out = io::stdout().lock();
     writeln!(out, "TASKMON/2 network")?;
+    writeln!(out, "option unit {}|bytes=MiB/s|bits=Mbit/s", call.tr("Unit", "Unidad"))?;
+    let unit: fn(u64) -> String = if call.chosen("unit", "bits") { bit_rate } else { rate };
     out.flush()?;
     let (mut down, mut up) = (Scale::new(1 << 17), Scale::new(1 << 17));
     let mut previous = platform::snapshot();
@@ -159,8 +161,8 @@ fn run(call: &Call) -> io::Result<()> {
         std::thread::sleep(Duration::from_secs(1));
         let current = platform::snapshot();
         let sample = previous.as_ref().zip(current.as_ref()).and_then(|(old, new)| throughput(old, new));
-        writeln!(out, "{}", data(0, call.tr("Down", "Bajada"), sample.map(|s| s.0), &mut down))?;
-        writeln!(out, "{}", data(1, call.tr("Up", "Subida"), sample.map(|s| s.1), &mut up))?;
+        writeln!(out, "{}", data(0, call.tr("Down", "Bajada"), sample.map(|s| s.0), &mut down, unit))?;
+        writeln!(out, "{}", data(1, call.tr("Up", "Subida"), sample.map(|s| s.1), &mut up, unit))?;
         out.flush()?;
         previous = current;
     }
