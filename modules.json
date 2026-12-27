@@ -1,0 +1,5 @@
+{
+  "disk": { "name": ["Disk", "Disco"], "about": ["What the disks read and write", "Lo que leen y escriben los discos"] },
+  "network": { "name": ["Network", "Red"], "about": ["Data received and sent", "Datos recibidos y enviados"] },
+  "icons": { "name": ["Icons", "Iconos"], "about": ["Icons in this window. Installs nothing", "Iconos en esta ventana. No instala nada"] }
+}

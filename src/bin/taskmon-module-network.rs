@@ -2,6 +2,7 @@
 // Windows SDK 10.0.19041.0 shared/netioapi.h: MIB_IF_ROW2 and MIB_IF_TABLE2.
 // Counts up hardware interfaces; if none exist (e.g. VM), up non-filter,
 // non-loopback, non-tunnel interfaces are used as fallback.
+use rust_terminal_task_monitor_modules::{data, end_with_the_panel, Call, Scale};
 use std::collections::BTreeMap;
 use std::io::{self, Write};
 use std::time::{Duration, Instant};
@@ -148,53 +149,28 @@ fn throughput(old: &Snapshot, new: &Snapshot) -> Option<(u64,u64)> {
     Some((per_second(received), per_second(sent)))
 }
 
-fn samples_limit() -> Result<Option<u32>, &'static str> {
-    let mut args = std::env::args().skip(1);
-    let result = match args.next().as_deref() {
-        None => None,
-        Some("--once") => Some(1),
-        Some("--samples") => {
-            let count = args.next().and_then(|v| v.parse::<u32>().ok())
-                .filter(|&v| v > 0 && v <= 3600).ok_or("invalid sample count")?;
-            Some(count)
-        },
-        _ => return Err("usage: taskmon-module-network [--once | --samples N]"),
-    };
-    if args.next().is_some() { return Err("unexpected argument"); }
-    Ok(result)
-}
-
-fn run<W: Write>(mut out: W, limit: Option<u32>) -> io::Result<()> {
-    writeln!(out, "TASKMON/1 network")?;
+fn run(call: &Call) -> io::Result<()> {
+    let mut out = io::stdout().lock();
+    writeln!(out, "TASKMON/2 network")?;
     out.flush()?;
+    let (mut down, mut up) = (Scale::new(1 << 17), Scale::new(1 << 17));
     let mut previous = platform::snapshot();
-    let mut completed = 0u32;
     loop {
         std::thread::sleep(Duration::from_secs(1));
         let current = platform::snapshot();
-        let result = previous.as_ref().zip(current.as_ref())
-            .and_then(|(old,new)| throughput(old,new));
-        match result {
-            Some((rx,tx)) => writeln!(out, "network {} {}", rx,tx)?,
-            None => writeln!(out, "network unavailable")?,
-        }
+        let sample = previous.as_ref().zip(current.as_ref()).and_then(|(old, new)| throughput(old, new));
+        writeln!(out, "{}", data(0, call.tr("Down", "Bajada"), sample.map(|s| s.0), &mut down))?;
+        writeln!(out, "{}", data(1, call.tr("Up", "Subida"), sample.map(|s| s.1), &mut up))?;
         out.flush()?;
         previous = current;
-        if let Some(n) = limit {
-            completed += 1;
-            if completed >= n { break; }
-        }
     }
-    Ok(())
 }
 
 fn main() {
-    match samples_limit() {
-        Ok(limit) => if let Err(e) = run(io::stdout().lock(), limit) {
-            if e.kind() != io::ErrorKind::BrokenPipe { std::process::exit(1); }
-        },
-        Err(message) => { eprintln!("{}", message); std::process::exit(2); }
-    }
+    let call = Call::read();
+    if call.action.is_some() { std::process::exit(2); } // this module has none
+    end_with_the_panel();
+    let _ = run(&call);
 }
 
 #[cfg(test)]

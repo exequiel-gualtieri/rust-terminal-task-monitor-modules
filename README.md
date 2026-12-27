@@ -1,14 +1,24 @@
 # Task Monitor modules
 
-Independent optional collectors for [Rust Terminal Task Monitor](https://github.com/exequiel-gualtieri/rust-terminal-task-monitor). These are not the application download. Install them from its Settings drawer.
+Modules for [Rust Terminal Task Monitor](https://github.com/exequiel-gualtieri/rust-terminal-task-monitor). They are not the program itself: install them from its Settings (`S`), in *Available modules*.
 
-Windows 10/11 x64 target; read-only, no elevation, no telemetry or network access in either collector. Disk reads physical disk byte rates using PDH; Network reads interface byte counters with GetIfTable2. Both emit versioned bounded stdout messages.
+| Module | What it adds |
+|---|---|
+| `disk` | What the disks read and write |
+| `network` | Data received and sent |
+| `icons` | Icons for the panel and well-known programs, with Microsoft's Cascadia Mono NF font. It installs nothing |
 
-## Protocol 1
-First line: `TASKMON/1 disk` or `TASKMON/1 network`. Subsequent lines: `disk READ_BPS WRITE_BPS` or `network RX_BPS TX_BPS`; use `unavailable` if counters are unavailable. One sample per second. Integers are unsigned 64-bit. No stdin or extra output. The host starts collectors only when active and terminates its own children when disabled.
+They work on 64-bit Windows 10 and 11, without administrator rights, telemetry or network access. Disk and network only read counters.
 
-## Versioning
-Module versions are independent of Task Monitor releases. Protocol 1 must remain backward compatible; incompatible changes require a new protocol number. The official catalog identifies assets and integrity hashes; the monitor must verify compatibility and signatures before execution. No automatic downloads on startup.
+Icons loads its font only while it is on, and only the window of the panel uses it. When you turn it off or close the panel, the window gets its font back and nothing is left. Meanwhile, other programs may see the font in their lists. Windows Terminal only accepts installed fonts, so there the module offers to open the panel in a classic console window.
 
-## Publishing a compatible module update
-On the original signing Windows user profile, run `pwsh -File tools/publish-module.ps1 -Kind disk -Version 1.0.1` (or network). The script tests and builds the selected collector, publishes its release, downloads the exact asset to verify it, and signs the catalog with the non-exportable user key. Never commit the private key. The public key is embedded in the host; loss of that Windows signing key requires a new trusted host release. A protocol-breaking module must not replace this protocol-1 catalog. The user can uninstall/re-download to obtain a newer signed version; nothing updates automatically.
+## Writing one
+A module is a program that prints lines of text, and taskmon does not need to know it. See [how to write a module](https://github.com/exequiel-gualtieri/rust-terminal-task-monitor/blob/main/docs/modules.md).
+
+## Versions and signatures
+Each module has its own version. `catalog/v2/` has one signed card per module, and taskmon 0.8.0 or later lists whatever is there. `catalog/*.txt` are the cards of the first versions, for taskmon 0.5 to 0.7: they must not change.
+
+To publish, add the texts to `modules.json` and run `pwsh -File tools/publish-module.ps1 -Id icons -Version 1.0.0` on the Windows profile that keeps the signing key. It tests, builds, publishes the file, checks it and signs its card. The key cannot be exported: losing it means a new version of taskmon with another one.
+
+## License
+Copyright © 2026 Exequiel Gualtieri. [AGPL-3.0-only](LICENSE), with the additional terms in [NOTICE](NOTICE). The font in `fonts/` belongs to Microsoft and keeps its own [SIL Open Font License](fonts/LICENSE-Cascadia.txt).

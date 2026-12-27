@@ -1,4 +1,5 @@
 #![cfg(windows)]
+use rust_terminal_task_monitor_modules::{data, end_with_the_panel, Call, Scale};
 use std::ffi::c_void;
 use std::io::{self, Write};
 use std::ptr::{null, null_mut};
@@ -94,71 +95,30 @@ impl Drop for Query {
     }
 }
 
-fn run(samples: Option<usize>) -> io::Result<()> {
-    let stdout = io::stdout();
-    let mut out = stdout.lock();
-    writeln!(out, "TASKMON/1 disk")?;
+fn run(call: &Call) -> io::Result<()> {
+    let mut out = io::stdout().lock();
+    writeln!(out, "TASKMON/2 disk")?;
     out.flush()?;
+    let (mut reads, mut writes) = (Scale::new(1 << 20), Scale::new(1 << 20));
     let mut query = Query::new();
-    let mut remaining = samples;
     let mut retry = 0u8;
     loop {
         thread::sleep(Duration::from_secs(1));
         if query.is_none() {
-            if retry == 0 {
-                query = Query::new();
-                retry = 4;
-            } else {
-                retry -= 1;
-            }
+            // Counters may appear later: tries again every five seconds.
+            if retry == 0 { query = Query::new(); retry = 4; } else { retry -= 1; }
         }
         let sample = query.as_mut().and_then(Query::collect);
-        match sample {
-            Some((read, write)) => writeln!(out, "disk {read} {write}")?,
-            None => {
-                writeln!(out, "disk unavailable")?;
-                if let Some(q) = &query {
-                    if !q.primed {
-                        query = None;
-                        retry = 4;
-                    }
-                }
-            }
-        }
+        if sample.is_none() && query.as_ref().is_some_and(|q| !q.primed) { query = None; retry = 4; }
+        writeln!(out, "{}", data(0, call.tr("Read", "Lectura"), sample.map(|s| s.0), &mut reads))?;
+        writeln!(out, "{}", data(1, call.tr("Write", "Escritura"), sample.map(|s| s.1), &mut writes))?;
         out.flush()?;
-        if let Some(n) = remaining.as_mut() {
-            *n -= 1;
-            if *n == 0 {
-                return Ok(());
-            }
-        }
     }
-}
-
-fn parse_samples() -> Result<Option<usize>, ()> {
-    let mut args = std::env::args_os().skip(1);
-    let count = match args.next() {
-        None => None,
-        Some(arg) if arg == "--once" => Some(1),
-        Some(arg) if arg == "--samples" => {
-            let n = args.next().ok_or(())?;
-            Some(n.to_str().ok_or(())?.parse::<usize>().ok().filter(|n| *n > 0).ok_or(())?)
-        }
-        _ => return Err(()),
-    };
-    if args.next().is_some() { return Err(()); }
-    Ok(count)
 }
 
 fn main() {
-    let samples = parse_samples().unwrap_or_else(|_| {
-        eprintln!("Usage: taskmon-module-disk [--once | --samples N]");
-        std::process::exit(2);
-    });
-    if let Err(error) = run(samples) {
-        if error.kind() != io::ErrorKind::BrokenPipe {
-            eprintln!("disk module output error: {error}");
-            std::process::exit(1);
-        }
-    }
+    let call = Call::read();
+    if call.action.is_some() { std::process::exit(2); } // this module has none
+    end_with_the_panel();
+    let _ = run(&call);
 }
