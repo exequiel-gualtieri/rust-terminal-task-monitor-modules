@@ -1,0 +1,2 @@
+TASKMON-CATALOG/2 disk 2.0.0 e7923004227841e5c88acecaa046c69179a6a7128d7e9d1112354fa194578e4e Disk|Disco|What the disks read and write|Lo que leen y escriben los discos
+46db03d6f550203b93896b0ef1deb0080b69d68b8288cf6e1874be80111728d9c8c4ebc5f129def2a47e0161d240aa7fa7093ae6b0a2d0d309f751314a848842
