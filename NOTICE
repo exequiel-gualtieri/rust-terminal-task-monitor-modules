@@ -1,0 +1,20 @@
+Rust Terminal Task Monitor
+Copyright (C) 2026 Exequiel Gualtieri
+
+Released under the GNU Affero General Public License, version 3 only (AGPL-3.0-only).
+The full text is in LICENSE.
+
+Additional terms, as allowed by section 7 of the license
+
+a) Credit. Copies and modified versions must keep the line
+   "Copyright (C) 2026 Exequiel Gualtieri" in the source code and wherever the
+   program shows its legal notices. You may add your own line for your changes.
+
+b) Origin. A modified version must be clearly marked as modified and must not be
+   presented as the original program.
+
+c) Names. This license does not let you use the name "Rust Terminal Task Monitor"
+   as the name of a modified version, nor the author's name to promote it. Saying
+   truthfully that your work is based on this program is always allowed.
+
+The fonts in web/public/fonts have their own license: see LICENSES.txt there.

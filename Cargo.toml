@@ -1,0 +1,15 @@
+[package]
+name = "rust-terminal-task-monitor-modules"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.82"
+publish = false
+license = "AGPL-3.0-only"
+repository = "https://github.com/exequiel-gualtieri/rust-terminal-task-monitor-modules"
+
+[dependencies]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
