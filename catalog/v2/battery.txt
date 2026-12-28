@@ -1,0 +1,2 @@
+TASKMON-CATALOG/2 battery 1.0.0 4d4b2d403f724494e242957ff78891c30661abc90aeab2e82d72f2ca59936257 Battery monitor|Monitor de batería|Charge, power, health and the last day, with its own view|Carga, consumo, salud y el último día, con su propia vista
+c1e9228cef679bd377ee462a4971405cfbb3eb35b6dcb903757ef74c9282cd99523dd2f6650cbc6b49fad45b834364d924cb8a2741bc9a5913684564d52a6a68
