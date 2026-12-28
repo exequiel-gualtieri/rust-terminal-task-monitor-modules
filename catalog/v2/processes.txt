@@ -1,0 +1,2 @@
+TASKMON-CATALOG/2 processes 1.0.0 180ed0a53e54427b55077f83ae709dcdf5aab0d2cae11b3b49bf2a2fd1311370 Extra column|Columna extra|One more column in the list: read and written, GPU memory, NPU, connections, threads or handles|Una columna más en la lista: leído y escrito, memoria de GPU, NPU, conexiones, hilos o identificadores
+578c9873aef178ccbde89374de9bd54c41e99f99e43602479d120d6298dc5726fc9c59f070ab1b35a24054db5aba7ac6c43521b16a4cf291c92779cd46a8d249
