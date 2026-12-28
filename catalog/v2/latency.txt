@@ -1,0 +1,2 @@
+TASKMON-CATALOG/2 latency 1.0.0 7ba474060fa43b77419390186e31daad43bd52b9054269dcd6c7b83574e16d69 Latency|Latencia|Sends a ping per second to your router, or to the server you choose|Envía un ping por segundo a tu router, o al servidor que elijas
+d10f88aef74b5dbbc5206ed436286e4abbbbc52b022e46821b46ff65fe3ff3278e2ca3bfdd64b431ebcd0f03b0677ce8efefb503e6be0fc820eda2f13cab2625
