@@ -1,0 +1,2 @@
+TASKMON-CATALOG/2 memory 1.0.0 06fa3a4f2c5e53ee9ea0a83030daf3a86feb90c995f88401fee9b3ef488dfb08 Memory|Memoria|Committed, cached and compressed memory|Memoria reservada, en caché y comprimida
+490ead6747927be411f41e23ff33c6e52c711802d065d2a2f12d1ad2937e192dc300035b64381b7cb33d574992d6d2751cce30812109343d8a51366c0bcf4576
