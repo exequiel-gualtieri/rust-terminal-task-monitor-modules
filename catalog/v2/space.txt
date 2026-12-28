@@ -1,0 +1,2 @@
+TASKMON-CATALOG/2 space 1.0.0 ecd823ce93e8157c7bb31dd58f1d59ebc8dae04772a30d3d7d38e0fd1d7d5ce5 Disk space|Espacio en disco|What is free on each drive|Lo que queda libre en cada unidad
+36ff4242887dc8f8b930e0860ced6fc8d3f87acfdecd5275813b775011bd099ef2cf52ae1c5d7603376ee07285806325dc17e055e11a36a94b5ced0a7084485f
